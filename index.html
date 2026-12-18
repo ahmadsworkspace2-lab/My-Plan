@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Send-Up Plan</title>
+<meta name="claude:search" content="Study planner app for 4th year MBBS block exams J, K, L, M1 and M2 between December 2026 and February 2027. Shows today's study units, a date-wise plan, a tickable syllabus checklist and short study rules. Black and blue theme, works offline.">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--g:#2f8bff;--bg:#000;--c:#070d1b;--l:#16233d;--m:#8ea6cc;--t:#e8f0ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{padding:14px 14px calc(88px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto}
+h1,h2{margin:0;font-weight:800;letter-spacing:-.02em}h2{font-size:22px}
+small,.mut{color:var(--m)}
+button{font:inherit;color:var(--g);background:none;border:1px solid var(--g);border-radius:10px;padding:8px 14px;cursor:pointer}
+button:focus-visible,.u:focus-visible,.r:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:14px;margin:10px 0}
+.bar{height:8px;background:var(--l);border-radius:8px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--g);box-shadow:0 0 12px var(--g)}
+.ex{border-color:var(--g);box-shadow:0 0 14px #2f8bff40}
+.big{font-size:30px;font-weight:800;color:var(--g);line-height:1}
+.u{display:flex;align-items:center;gap:12px;padding:13px 12px;border:1px solid var(--l);border-radius:12px;margin:8px 0;background:var(--c);cursor:pointer}
+.u .t{flex:1}.u i{font-style:normal;color:var(--g);font-weight:700;margin-right:6px}
+.u em{font-style:normal;width:26px;height:26px;border:2px solid var(--l);border-radius:8px;display:grid;place-items:center;color:#000;flex:none}
+.u.d{opacity:.55}.u.d em{background:var(--g);border-color:var(--g)}.u.d .t span{text-decoration:line-through}
+.tier{font-size:12px;font-weight:800;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none}
+.tA{background:var(--g);color:#000}.tB{border:1px solid var(--g);color:var(--g)}.tC{border:1px dashed var(--m);color:var(--m)}
+.pill{padding:6px 12px;font-size:14px;margin:0 6px 6px 0}.pill.on{background:var(--g);color:#000}
+.r{display:flex;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid var(--l);cursor:pointer}
+.r.now{border-left:3px solid var(--g)}.r b{color:var(--g)}
+nav{position:fixed;left:0;right:0;bottom:0;background:#000;border-top:1px solid var(--l);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;color:var(--m);padding:10px 4px;font-size:14px}nav button.on{color:var(--g);text-shadow:0 0 10px var(--g)}
+ol,ul{padding-left:20px;margin:6px 0}li{margin:5px 0}
+input{background:#000;color:var(--t);border:1px solid var(--l);border-radius:10px;padding:10px;width:100%;margin:6px 0;font:inherit}details{border:1px solid var(--l);border-radius:12px;margin:8px 0;background:var(--c)}summary{padding:14px;font-weight:700;cursor:pointer;color:var(--g)}details>div{padding:0 14px 12px}
+.hint{font-size:14px;color:var(--m);margin:6px 0}
+</style></head><body><main id="app"></main>
+<nav id="nav"><button data-a="tab" data-v="today">Today</button><button data-a="tab" data-v="plan">Plan</button><button data-a="tab" data-v="units">Units</button><button data-a="tab" data-v="log">Log</button><button data-a="tab" data-v="guide">Guide</button></nav>
+<script>
+const D={
+L:`Menstrual cycle A
+Abnormal uterine bleeding A
+Fibroids A
+Endometriosis B
+Secondary amenorrhoea and PCOS A
+Primary amenorrhoea B
+Subfertility and ART A
+Male infertility B
+Miscarriage A
+Ectopic pregnancy A
+Trophoblastic disease A
+Contraception A
+Menopause and HRT B
+Prolapse B
+Incontinence B
+Discharge and STDs A
+Benign ovarian tumours B
+Malignant ovarian tumours A
+CIN and Pap smear A
+Cervical cancer A
+Endometrial cancer A
+Reproductive drugs A
+Diabetes: diagnosis and types A
+DKA, HHS, hypoglycaemia A
+Antidiabetic drugs A
+Thyroid pathology A
+Thyroid drugs and iodine B
+Parathyroid and calcium B
+Pituitary B
+DI, SIADH, NETs, MEN B
+Cushing and steroids A
+Addison, Conn, CAH, phaeo A
+Nephritic vs nephrotic A
+Glomerular diseases B
+AKI, CKD, dialysis, transplant A
+Electrolytes and acid-base B
+UTI and pyelonephritis A
+Stones, obstruction, trauma B
+Kidney and bladder tumours B
+BPH, prostate, testis B
+Breast A
+Forensic: reproduction, sex offences B
+Community: reproductive health, EPI A
+Community: nutrition, demography A
+Community: environment, occupational, STI B`,
+J:`Epidemiology and measures A
+Study designs A
+Screening and bias A
+Data, sampling, averages A
+Normal distribution, CI, p value B
+z, t, chi-square tests B
+Community: mental health, stroke B
+Stroke A
+Hypoxia and SAH B
+Head injury A
+Meningitis A
+Encephalitis, abscess, CSF, rabies B
+Epilepsy A
+Antiepileptics A
+CNS tumours B
+Dementia and delirium B
+Parkinson, Huntington, ataxias B
+Antiparkinson drugs B
+MS and myelitis A
+GBS and neuropathies B
+MG, MND, nerve tumours B
+Spine, nerve injury, paraplegia C
+Schizophrenia and classification A
+Mood, suicide, personality A
+Anxiety, OCD, sleep, substance B
+Antidepressants A
+Antipsychotics and lithium A
+Sedatives and stimulants B
+Opioids and drug abuse A
+General anaesthetics B
+Local anaesthetics, anaesthesia B
+CNS pharmacology and migraine B
+Poisons: opioids, alcohol A
+Poisons: dhatura, cannabis, nux B
+Forensic psychiatry A
+PRIME and leftovers C`,
+K:`Liver basics, LFTs, jaundice A
+Hepatitis A to E A
+Hepatitis drugs, paracetamol A
+Cirrhosis and portal HTN A
+Metabolic and autoimmune liver B
+Liver abscess, hydatid, tumours B
+Gallbladder B
+Pancreas B
+Achalasia, oesophagitis, GERD A
+Oesophageal cancer, hiatus hernia B
+Gastritis and peptic ulcer A
+Gastric tumours B
+Ulcer drugs and H. pylori A
+Antiemetics B
+Crohn vs ulcerative colitis A
+IBD and IBS drugs B
+Polyps, colorectal cancer, diverticula A
+Appendix, obstruction, anorectal B
+Diarrhoea and malabsorption A
+Enteric infections, typhoid B
+Antidiarrhoeals and laxatives B
+Amoeba, giardia, drugs A
+Helminths A
+Anthelmintics B
+Corrosives A
+Carbolic, oxalic, cyanide B
+Metallic poisons A
+Phosphorus, aluminium phosphide A
+Plant and animal poisons A
+Community: health system B
+Community: education, policy, MDGs B
+Community: malnutrition A
+Community: worms, vectors, hepatitis A`,
+E:`Ear anatomy and exam B
+Hearing tests A
+AOM and OME A
+CSOM A
+External ear B
+Ear trauma, wax, foreign body B
+Otosclerosis, facial palsy B
+Vertigo and Meniere A
+SNHL and tinnitus A
+Nose anatomy B
+Rhinitis A
+Sinusitis A
+Nasal polyps A
+Epistaxis and nasal trauma A
+Nose tumours, adenoids B
+Tonsils and pharynx A
+Pharynx tumours, OSA B
+Larynx and voice A
+Laryngeal cancer, tracheostomy, stridor A
+Oral and oesophagus B
+Neck and recent advances B`,
+O:`Eye basics and refraction B
+Cataract and lens A
+Cataract surgery B
+Surgical complications A
+Glaucoma types A
+Glaucoma treatment A
+Optic nerve B
+Keratitis A
+Other corneal disease B
+Conjunctivitis and pterygium A
+Red eye and uveitis A
+Visual pathways B
+Squint A
+Nerve palsies, nystagmus B
+Retinoblastoma B
+Ptosis and eyelids A
+Lid tumours B
+Orbit and thyroid eye A
+Diabetic retinopathy A
+Retinal detachment A
+Eye trauma B`};
+const N={L:"Block L",J:"Block J",K:"Block K",E:"Block M1 (ENT)",O:"Block M2 (Eye)"};
+const S=`2026-12-17|L1 L2 L3|
+2026-12-18|L5 L6 L7 K1 K2|
+2026-12-19|L4 L9 L10 L11 K3|
+2026-12-20||Rest or catch-up
+2026-12-21|L12 L13 L16 K4 K9|
+2026-12-22|L17 L18 L19 K11 K13|
+2026-12-23|L20 L21 L22 K5 K6|
+2026-12-24|L8 L14 L15 K7 K8|
+2026-12-25||Rest or catch-up
+2026-12-26|K10 K12 K14 K15|
+2026-12-27|K16 K17 K18|Then 40 mixed L and K MCQs. Checkpoint: under 28 of 40 head-start units done? Leave B and C for later and start J tomorrow.
+2026-12-28|J1 J2 J32 J23|
+2026-12-29|J3 J4 J8 J9|
+2026-12-30|J5 J6 J10 J33|
+2026-12-31||Rest or catch-up
+2027-01-01|J13 J14 J11 J12|
+2027-01-02|J26 J27 J24 J25|
+2027-01-03|J16 J17 J18 J34|40 mixed J MCQs. Under 18 J units done? Do only A units from here.
+2027-01-04||Rest or catch-up
+2027-01-05|J19 J20 J21 J22|
+2027-01-06|J28 J29 J30 J31|
+2027-01-07|J7 J15 J35 J36|60 mixed J MCQs
+2027-01-08||Buffer: finish unfinished J A-units only
+2027-01-09||100 mixed J MCQs in two halves. Fix your three weakest subjects.
+2027-01-10||J mistakes, community formulas, drug tables, poisons. Stop early and sleep.
+2027-01-11||EXAM: Block J. Rest afterwards. Optional: 10 old K mistakes.
+2027-01-12|K19 K22 K23 K20 K21|
+2027-01-13|K25 K27 K28 K29 K26 K24|
+2027-01-14|K32 K33 K30 K31|40 mixed K MCQs
+2027-01-15||80 mixed K MCQs, then liver, drug and poison facts.
+2027-01-16||EXAM: Block K. Rest afterwards.
+2027-01-17|L23 L24 L25 L26 L31|
+2027-01-18|L27 L28 L29 L30 L32|
+2027-01-19|L33 L35 L37 L34 L36|
+2027-01-20|E1 E2 O1 O2|Light day
+2027-01-21|L41 L43 L44 L38 L39 L40|
+2027-01-22|L42 L45 E3 E4 O3|40 mixed L MCQs
+2027-01-23|E5 E6|Revise L1 to L11 using your mistakes and MCQs.
+2027-01-24||80 mixed L MCQs, Gynae mistakes. Optional early starts: O4 O5 O6.
+2027-01-25||EXAM: Block L. Rest afterwards.
+2027-01-26|E7 E8 E9 E10 E11|
+2027-01-27|E12 E13 E14 E16 E15|
+2027-01-28|E18 E19 E17 E20 E21|40 mixed ENT MCQs
+2027-01-29||60 mixed ENT MCQs: tests, otitis, airway emergencies.
+2027-01-30||EXAM: Block M1. Rest afterwards.
+2027-01-31|O4 O5 O6 O8 O11 O10|
+2027-02-01|O16 O18 O19 O20 O13 O12|
+2027-02-02|O14 O7 O9 O15 O17 O21|40 mixed Eye MCQs. The last five are quick skims.
+2027-02-03||60 mixed Eye MCQs: red eye, glaucoma, cataract, retina.
+2027-02-04||EXAM: Block M2. Good luck.`.split("\n").map(l=>{const[d,u,n]=l.split("|");return{d,u:u?u.split(" "):[],n:n||""}});
+const X={"2027-01-11":"Block J","2027-01-16":"Block K","2027-01-25":"Block L","2027-01-30":"Block M1","2027-02-04":"Block M2"};
+const U={};for(const k in D)D[k].split("\n").forEach((s,i)=>{U[k+(i+1)]={id:k+(i+1),k,t:s.slice(0,-2),r:s.slice(-1)}});
+const ALL=Object.keys(U),AU=ALL.filter(x=>U[x].r=="A");
+let st={mist:[],sc:[],lb:"J",done:{},tab:"today",view:null,low:false,blk:"all",tier:"all"};
+try{const s=JSON.parse(localStorage.getItem("sendup")||"{}");if(s.done)st.done=s.done;if(s.mist)st.mist=s.mist;if(s.sc)st.sc=s.sc}catch(e){}
+const save=()=>{try{localStorage.setItem("sendup",JSON.stringify({done:st.done,mist:st.mist,sc:st.sc}))}catch(e){}};
+const iso=new Date().toLocaleDateString("en-CA");
+let T=S.findIndex(x=>x.d>=iso);if(T<0)T=S.length-1;
+const fmt=d=>new Date(d+"T00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"});
+const pc=(a,b)=>b?Math.round(a/b*100):0;
+const bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+const unit=id=>{const u=U[id];return `<div class="u ${st.done[id]?"d":""}" tabindex="0" role="checkbox" aria-checked="${!!st.done[id]}" data-a="u" data-v="${id}"><b class="tier t${u.r}">${u.r}</b><div class="t"><i>${id}</i><span>${u.t}</span></div><em>${st.done[id]?"✓":""}</em></div>`};
+function today(){
+ const i=st.view??T,d=S[i],us=d.u;let list=us;
+ if(st.low&&us.length)list=[us.find(x=>!st.done[x])||us[0]];
+ const ex=Object.keys(X).find(e=>e>=iso),dl=ex?Math.round((new Date(ex+"T00:00")-new Date(iso+"T00:00"))/864e5):null;
+ const dn=ALL.filter(x=>st.done[x]).length,an=AU.filter(x=>st.done[x]).length;
+ const miss=new Set();for(let j=0;j<i;j++)S[j].u.forEach(x=>{if(U[x].r=="A"&&!st.done[x])miss.add(x)});
+ let h=`<div class="row"><button data-a="nav" data-v="-1" aria-label="Previous day">‹</button><div style="text-align:center"><h2>${fmt(d.d)}</h2><small>${i==T?"Today":"Day "+(i+1)+" of "+S.length}</small></div><button data-a="nav" data-v="1" aria-label="Next day">›</button></div>`;
+ if(ex)h+=`<div class="card ex"><span class="big">${dl}</span> <span>days to ${X[ex]} exam</span>${bar(pc(an,AU.length))}<div class="hint">Must-do (A) units done: ${an} of ${AU.length}. All units: ${dn} of ${ALL.length}.</div></div>`;
+ if(miss.size)h+=`<div class="card"><b>Behind by ${miss.size} A-unit${miss.size>1?"s":""}.</b> <span class="mut">Do them on the next rest or buffer day. Do not shift the calendar.</span></div>`;
+ if(us.length)h+=`<button class="pill ${st.low?"on":""}" data-a="low">Low-day mode ${st.low?"on: one unit only":""}</button>`;
+ if(!us.length)h+=`<div class="card ${d.n.startsWith("EXAM")?"ex":""}"><h2>${d.n.startsWith("EXAM")?d.n:"Rest, revision or buffer"}</h2><p>${d.n.startsWith("EXAM")?"Read your one-page sheet only. Easy questions first, flag doubts, return later.":d.n}</p></div>`;
+ else{h+=list.map(unit).join("");if(d.n)h+=`<p class="hint">${d.n}</p>`;if(st.low)h+=`<p class="hint">Low day: one unit, or just 20 MCQs. That still counts.</p>`}
+ return h;
+}
+function plan(){return `<h2>Plan</h2><p class="hint">Tap a day to open it.</p>`+S.map((x,i)=>{const e=X[x.d],n=x.u.filter(u=>st.done[u]).length;return `<div class="r ${i==T?"now":""}" tabindex="0" data-a="day" data-v="${i}"><span><b>${new Date(x.d+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</b> ${e?"Exam "+e:x.u.length?x.u.join(" "):x.n.slice(0,40)}</span><small>${x.u.length?n+"/"+x.u.length:""}</small></div>`}).join("")}
+function units(){
+ const ks=["all",...Object.keys(N)];
+ let h=`<h2>Units</h2><div style="margin-top:10px">`+ks.map(k=>`<button class="pill ${st.blk==k?"on":""}" data-a="blk" data-v="${k}">${k=="all"?"All blocks":N[k]}</button>`).join("")+`</div><div>`+["all","A","B","C"].map(t=>`<button class="pill ${st.tier==t?"on":""}" data-a="tier" data-v="${t}">${t=="all"?"All tiers":"Tier "+t}</button>`).join("")+`</div><p class="hint">A = must do. B = should do. C = skim, drop first if behind.</p>`;
+ for(const k of Object.keys(N)){if(st.blk!="all"&&st.blk!=k)continue;const ids=ALL.filter(x=>U[x].k==k),dn=ids.filter(x=>st.done[x]).length;
+  h+=`<div class="card"><b>${N[k]}</b> <small>${dn} of ${ids.length}</small>${bar(pc(dn,ids.length))}</div>`+ids.filter(x=>st.tier=="all"||U[x].r==st.tier).map(unit).join("")}
+ return h}
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SH={J:"J",K:"K",L:"L",E:"M1",O:"M2"};
+function log(){const b=st.lb;
+const chips=Object.keys(SH).map(k=>`<button class="pill ${b==k?"on":""}" data-a="lb" data-v="${k}">${SH[k]}</button>`).join("");
+const ms=st.mist.map((m,i)=>[m,i]).filter(x=>x[0].b==b),ss=st.sc.map((m,i)=>[m,i]).filter(x=>x[0].b==b);
+const avg=ss.length?Math.round(ss.reduce((a,x)=>a+x[0].c/x[0].n,0)/ss.length*100):null;
+return `<h2>Log</h2><div style="margin-top:10px">${chips}</div>
+<div class="card"><b>Mistakes (${ms.length})</b><p class="hint">One line each: the correct fact and the clue you missed. A fact missed twice goes on your one-page sheet.</p><input id="mt" placeholder="Correct fact, and the clue I missed"><button data-a="madd">Add mistake</button>${ms.map(x=>`<div class="r"><span>${esc(x[0].t)}</span><button data-a="mdel" data-v="${x[1]}" aria-label="Delete">×</button></div>`).join("")}</div>
+<div class="card"><b>Mixed MCQ scores</b> ${avg!=null?`<span class="big">${avg}%</span>`:""}<p class="hint">Target: 65% or more before the paper. This is my safety margin, not an official pass mark.</p><input id="sc" type="number" min="0" placeholder="Correct"><input id="sn" type="number" min="1" placeholder="Out of"><button data-a="sadd">Add score</button>${ss.map(x=>`<div class="r"><span>${x[0].d}: ${x[0].c}/${x[0].n} (${Math.round(x[0].c/x[0].n*100)}%)</span><button data-a="sdel" data-v="${x[1]}" aria-label="Delete">×</button></div>`).join("")}</div>`}
+const dt=(a,b)=>`<details><summary>${a}</summary><div>${b}</div></details>`;
+function guide(){return `<h2>Guide</h2>`+
+dt("Marks by subject",`<p><b>J (120):</b> Community 27, Pathology 22, Pharmacology 20, Forensic 18, Medicine 11, Psychiatry 9, Paeds 5, Anaesthesia 3, Neurosurgery 2, PRIME 2, Family 1.</p><p><b>K (120):</b> Pathology 33, Pharmacology 25, Community 18, Forensic 16, Medicine 13, Surgery 12, Paeds 3.</p><p><b>L (120):</b> Gynaecology 40, Pathology 23, Community 17, Medicine 10, Pharmacology 9, Forensic 7, Urology 6, Surgery 3, Paeds 3, Family 2.</p><p><b>M1 ENT (90):</b> external, middle, inner ear, nose, PNS, pharynx, larynx 11 each; oesophagus 5; oral 4; tracheobronchial and recent advances 4.</p><p><b>M2 Eye (90):</b> cornea/conjunctiva 15, lids/orbit 15, retina 15, lens 10, glaucoma/optic nerve 10, pathways/squint 10, red eye 10, trauma 5.</p><p class="hint">Your biggest gap: L Gynaecology, a third of that paper. Tiers are my judgement, not past-paper data.</p>`)+
+dt("Workload and dates",`<p>Units: L 45, J 36, K 33, M1 21, M2 21 (156 in all, about 90 are tier A). One unit is 45 to 50 minutes with its MCQs.</p><p>Full days before each exam: J 25 (from 17 Dec), K 4, L 8, M1 4, M2 4. That is 45 prep days and about 40 planned study days.</p><p>Exams: J Mon 11 Jan, K Sat 16 Jan, L Mon 25 Jan, M1 Sat 30 Jan, M2 Thu 4 Feb 2027. The sheet is a proposal and prints 2026, so confirm the approved dates. The pass mark and negative marking are not in your documents.</p>`)+
+dt("Strategy: who is studied when",`<ol><li>17 to 27 Dec: head start on L (all 22 Gynae and drug units) and K (18 heavy units).</li><li>28 Dec to 10 Jan: Block J only, so it is fresh.</li><li>12 to 15 Jan: finish K.</li><li>17 to 24 Jan: finish L, plus the first 6 units of ENT and Eye.</li><li>26 to 29 Jan: finish ENT.</li><li>31 Jan to 3 Feb: finish Eye.</li></ol><p>K needs 18 units beforehand because 33 cannot fit into 4 days. The long K to L gap carries the start of both M blocks. Half speed? Do A units only and skim the rest through MCQs.</p>`)+
+dt("Between exams, gap by gap",`<p><b>J to K (4 days).</b> Walk in with K1 to K18 done. Restart with K19, K22, K23. Far behind: K22, K23, K25, K27 to K29, K32, K33, then missed K-A.</p><p><b>K to L (8 days).</b> Walk in with L1 to L22 done. Restart with L23 to L26. Far behind: missed Gynae first, then L23 to L26, L31 to L33, L35, L37, L41, L43, L44. Postpone ENT and Eye.</p><p><b>L to M1 (4 days).</b> Walk in with E1 to E6. Restart with E7 to E9. Far behind: ENT A units; B units as MCQs only. Ear is 33 of 90.</p><p><b>M1 to M2 (4 days).</b> Walk in with O1 to O3. Restart with O4 to O6. Far behind, in order: O8, O11, O19, O20, O18, O16, O5, O6, O10, O4, O13, O2.</p><p class="hint">Three days new units, then one day revision only (L: six and two). Never give up sleep to add a new topic.</p>`)+
+dt("How to study a unit",`<ol><li>Peek: read 5 MCQs first (5 min).</li><li>Understand: one source only (20 min). Ask: what is normal, what goes wrong, how does it present, how is it confirmed, how is it treated?</li><li>Capture: five lines at most. Classification, key clue, best test, first-line treatment, one trap (5 min).</li><li>Recall: close everything, say them aloud (5 min).</li><li>MCQs: 10 to 20, read every explanation (10 to 15 min).</li></ol><p>U topics: two thirds understanding. M topics: two thirds recall and MCQs. Move on at about 6 out of 10. Below 4 gets one more short pass later, never a third session the same day. Use slides or one concise book, not full textbooks.</p>`)+
+dt("MCQs and mistakes",`<ul><li>Do MCQs right after each unit; mixed sets on the dates in the Plan.</li><li>Use department or senior banks and past send-ups first. Verify AI-made MCQs against your slides.</li><li>Keep one mistake list per block in the Log tab.</li><li>A fact missed twice goes on that block's one-page sheet.</li><li>If 100 questions is too many, do 50 and review them properly.</li></ul>`)+
+dt("Missed days and no motivation",`<ul><li>Do today's list. Never shift the whole calendar.</li><li>Missed A units go to the next rest or buffer day.</li><li>Still behind: do them as 15 MCQs with explanations.</li><li>Drop C, then B. Never drop sleep or the day-before revision.</li><li>After two or three lost days, restart with one unit.</li><li>No motivation: 10-minute timer, 5 MCQs, you may stop. Phone in another room.</li><li>If a week goes badly and you feel stuck or very low, tell someone you trust.</li></ul>`)+
+dt("Do not neglect",`<p><b>J:</b> study designs, screening, biostatistics; antiepileptics, antidepressants, antipsychotics, opioids; stroke, meningitis, epilepsy; head injury and poisons.</p><p><b>K:</b> hepatitis serology, cirrhosis; ulcer drugs, antimicrobials; IBD; corrosives and metals; community topics.</p><p><b>L:</b> Gynaecology, diabetes, thyroid, adrenal, nephritic/nephrotic, AKI/CKD, breast, community.</p><p><b>M1:</b> hearing tests, otitis media, vertigo, sinusitis, polyps, epistaxis, tonsils, larynx, airway.</p><p><b>M2:</b> red eye, cataract, glaucoma, corneal ulcers, diabetic eye disease, detachment, lids and orbit.</p><p class="hint">Do not skip Forensic and Community: 45 marks in J, 34 in K, 24 in L.</p>`)+
+dt("Ten rules and exam day",`<ol><li>One unit always counts.</li><li>MCQs after every unit.</li><li>A before B before C.</li><li>Never shift the whole calendar.</li><li>One source per topic.</li><li>Write down only mistakes and repeat offenders.</li><li>Day before a paper: revision only.</li><li>Sleep at least 7 hours before every paper.</li><li>After an exam, stop thinking about it.</li><li>Behind is normal. Cut low tiers and continue.</li></ol><p><b>Exam day:</b> read your one-page sheet only. Easy questions first, flag doubts, return. Watch for "except", "most likely" and "next step". Change an answer only for a clear reason. Do not check answers with friends. Afterwards eat, sleep, stop.</p>`)+
+`<p class="hint">Progress, mistakes and scores are saved on this device only.</p>`}
+function render(){const v={today,plan,units,log,guide}[st.tab]();document.getElementById("app").innerHTML=v;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==st.tab))}
+function act(e){const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,v=t.dataset.v,y=scrollY;
+ if(a=="tab"){st.tab=v;scrollTo(0,0)}
+ else if(a=="u"){if(st.done[v])delete st.done[v];else st.done[v]=1;save()}
+ else if(a=="nav")st.view=Math.max(0,Math.min(S.length-1,(st.view??T)+ +v));
+ else if(a=="low")st.low=!st.low;
+ else if(a=="day"){st.view=+v;st.tab="today";scrollTo(0,0)}
+ else if(a=="lb")st.lb=v;else if(a=="madd"){const x=document.getElementById("mt").value.trim();if(x){st.mist.unshift({b:st.lb,t:x});save()}}else if(a=="mdel"){st.mist.splice(+v,1);save()}else if(a=="sadd"){const c=+document.getElementById("sc").value,n=+document.getElementById("sn").value;if(n>0&&c>=0&&c<=n){st.sc.push({b:st.lb,c,n,d:iso});save()}}else if(a=="sdel"){st.sc.splice(+v,1);save()}else if(a=="blk")st.blk=v;else if(a=="tier")st.tier=v;
+ render();if(a=="u"||a=="blk"||a=="tier")scrollTo(0,y)}
+document.addEventListener("click",act);
+document.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.dataset.a){e.preventDefault();act(e)}});
+render();
+</script></body></html>
